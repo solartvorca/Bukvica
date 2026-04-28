@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-noble-bg: #FDFCFB;
+  --color-noble-blue: #1E3A8A;
+  --color-noble-dark-blue: #1A365D;
+  --color-noble-gold: #D4AF37;
+  --color-noble-muted-gold: #B8860B;
+}
+
+@layer base {
+  body {
+    @apply antialiased text-noble-blue bg-noble-bg font-serif;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: #F3F0E9; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 10px; }
+
+.markdown-body {
+  @apply prose prose-slate max-w-none;
+  @apply prose-headings:font-serif prose-headings:text-noble-dark-blue;
+  @apply prose-p:text-noble-blue prose-p:leading-relaxed;
+}
